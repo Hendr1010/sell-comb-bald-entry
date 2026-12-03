@@ -11,6 +11,13 @@ const LINE =
 if (LINE.length < 1 || LINE.length > 199) {
   throw new Error(`line is ${LINE.length} characters, outside the 1-199 gate`);
 }
+// Byte-length guard: the 199-character gate is measured in characters, but
+// the grader reads bytes — a multi-byte line must stay within 199 bytes too.
+if (Buffer.byteLength(LINE, "utf8") > 199) {
+  throw new Error(
+    `line is ${Buffer.byteLength(LINE, "utf8")} bytes, over the 199-byte gate`,
+  );
+}
 if (LINE.trim().length === 0 || LINE.includes("\n")) {
   throw new Error("line must be a single non-blank line");
 }
